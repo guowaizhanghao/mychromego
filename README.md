@@ -15,7 +15,7 @@
 
 - Clash Meta (不带WARP):
   
-  [https://raw.githubusercontent.com/用户名/chromego_py/main/outputs/clash_meta.yaml](https://raw.githubusercontent.com/用户名/chromego_py/main/outputs/clash_meta.yaml)
+  [https://raw.githubusercontent.com/guowaizhanghao/mychromego/main/outputs/clash_meta.yaml](https://raw.githubusercontent.com/guowaizhanghao/mychromego/main/outputs/clash_meta.yaml)
 
 - Nekobox明文定阅
 
