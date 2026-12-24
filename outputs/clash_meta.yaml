@@ -288,3 +288,71 @@ proxies:
   username: dongtaiwang.com
   password: dongtaiwang.com
   tls: true
+proxy-groups:
+  - name: 节点选择
+    type: select
+    proxies:
+      - 自动选择
+      - DIRECT
+      - 🇫🇷 FR-VLESS-1
+      - 🇫🇷 FR-VLESS-2
+      - 🇫🇷 FR-VLESS-3
+      - 🇫🇷 FR-VLESS-4
+      - 🇫🇷 FR-HYSTERIA-5
+      - 🇺🇸 US-HYSTERIA-6
+      - 🇺🇸 US-HYSTERIA-7
+      - 🇺🇸 US-HYSTERIA-8
+      - 🇺🇸 US-HYSTERIA-9
+      - 🇺🇸 US-HYSTERIA-10
+      - 🇫🇷 FR-HYSTERIA2-11
+      - 🇫🇷 FR-HYSTERIA2-12
+      - 🇫🇷 FR-HYSTERIA2-13
+      - 🇫🇷 FR-HYSTERIA2-14
+      - 🇫🇷 FR-HYSTERIA2-15
+      - 🌐 UNK-HYSTERIA-16
+      - 🌐 UNK-HYSTERIA-17
+      - 🌐 UNK-NAIVE-18
+      - 🇩🇪 DE-HYSTERIA-19
+      - 🌐 UNK-HYSTERIA-20
+      - 🇫🇷 FR-HYSTERIA-21
+      - 🇫🇷 FR-HYSTERIA2-22
+      - 🇫🇷 FR-VLESS-23
+      - 🇫🇷 FR-TUIC-24
+      - 🌐 UNK-NAIVE-25
+
+  - name: 自动选择
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 3000
+    tolerance: 50
+    timeout: 5000
+    lazy: true
+    proxies:
+      - 🇫🇷 FR-VLESS-1
+      - 🇫🇷 FR-VLESS-2
+      - 🇫🇷 FR-VLESS-3
+      - 🇫🇷 FR-VLESS-4
+      - 🇫🇷 FR-HYSTERIA-5
+      - 🇺🇸 US-HYSTERIA-6
+      - 🇺🇸 US-HYSTERIA-7
+      - 🇺🇸 US-HYSTERIA-8
+      - 🇺🇸 US-HYSTERIA-9
+      - 🇺🇸 US-HYSTERIA-10
+      - 🇫🇷 FR-HYSTERIA2-11
+      - 🇫🇷 FR-HYSTERIA2-12
+      - 🇫🇷 FR-HYSTERIA2-13
+      - 🇫🇷 FR-HYSTERIA2-14
+      - 🇫🇷 FR-HYSTERIA2-15
+      - 🌐 UNK-HYSTERIA-16
+      - 🌐 UNK-HYSTERIA-17
+      - 🌐 UNK-NAIVE-18
+      - 🇩🇪 DE-HYSTERIA-19
+      - 🌐 UNK-HYSTERIA-20
+      - 🇫🇷 FR-HYSTERIA-21
+      - 🇫🇷 FR-HYSTERIA2-22
+      - 🇫🇷 FR-VLESS-23
+      - 🇫🇷 FR-TUIC-24
+      - 🌐 UNK-NAIVE-25
+
+rules:
+  - MATCH,节点选择
