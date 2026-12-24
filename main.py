@@ -411,8 +411,52 @@ if __name__ == "__main__":
             temp_p['tls'] = True
         clash_proxies.append(temp_p)
 
+
+    # ==================== 生成 FLClash / Clash Meta 配置 ====================
+
+    # 动态获取所有节点名称
+    proxy_names = [
+        p["name"] for p in clash_proxies
+        if p.get("name")
+    ]
+
+    # 基础配置
+    clash_config = {
+        "proxies": clash_proxies
+    }
+
+    # 有节点时自动生成策略组
+    if proxy_names:
+        clash_config["proxy-groups"] = [
+            {
+                "name": "节点选择",
+                "type": "select",
+                "proxies": ["自动选择", "DIRECT"] + proxy_names
+            },
+            {
+                "name": "自动选择",
+                "type": "url-test",
+                "url": "https://www.gstatic.com/generate_204",
+                "interval": 300,
+                "tolerance": 50,
+                "lazy": True,
+                "proxies": proxy_names
+            }
+        ]
+
+        # 默认所有流量使用节点选择策略组
+        clash_config["rules"] = [
+            "MATCH,节点选择"
+        ]
+
+    # 输出 YAML 文件
     with open("outputs/clash_meta.yaml", "w", encoding="utf-8") as f:
-        yaml.dump({"proxies": clash_proxies}, f, allow_unicode=True, sort_keys=False)
+        yaml.dump(
+            clash_config,
+            f,
+            allow_unicode=True,
+            sort_keys=False
+        )
     
     uri_list = [to_nekobox_uri(p) for p in extracted_proxies if to_nekobox_uri(p)]
     
