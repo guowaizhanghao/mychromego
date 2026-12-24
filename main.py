@@ -437,7 +437,7 @@ if __name__ == "__main__":
                 "name": "自动选择",
                 "type": "url-test",
                 "url": "https://www.gstatic.com/generate_204",
-                "interval": 300,
+                "interval": 3600,
                 "tolerance": 50,
                 "lazy": True,
                 "proxies": proxy_names
